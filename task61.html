@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search & Filter API</title>
+</head>
+<body>
+
+<h2>Employee Search</h2>
+
+<input
+type="text"
+id="name"
+placeholder="Employee Name">
+
+<button onclick="searchEmployee()">
+Search
+</button>
+
+<br><br>
+
+<select id="department">
+    <option value="">
+        Select Department
+    </option>
+
+    <option value="IT">
+        IT
+    </option>
+
+    <option value="HR">
+        HR
+    </option>
+
+    <option value="Finance">
+        Finance
+    </option>
+</select>
+
+<button onclick="filterEmployee()">
+Filter
+</button>
+
+<h3>Results</h3>
+
+<pre id="result"></pre>
+
+<script>
+
+async function searchEmployee(){
+
+    const name =
+    document.getElementById("name").value;
+
+    const response =
+    await fetch(
+    `http://localhost:3000/search?name=${name}`
+    );
+
+    const data =
+    await response.json();
+
+    document.getElementById("result")
+    .innerText =
+    JSON.stringify(data, null, 2);
+}
+
+async function filterEmployee(){
+
+    const department =
+    document.getElementById("department").value;
+
+    const response =
+    await fetch(
+    `http://localhost:3000/filter?department=${department}`
+    );
+
+    const data =
+    await response.json();
+
+    document.getElementById("result")
+    .innerText =
+    JSON.stringify(data, null, 2);
+}
+
+</script>
+
+</body>
+</html>
